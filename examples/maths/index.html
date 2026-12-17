@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths · Gamr</title>
+  <link rel="stylesheet" href="../examples.css">
+  <script type="importmap">{"imports": {"gamr/audio": "../../dist/audio.js", "gamr/collision": "../../dist/collision.js", "gamr/input": "../../dist/input.js", "gamr/maths": "../../dist/maths.js", "gamr/timing": "../../dist/timing.js"}}</script>
+</head>
+<body>
+  <main>
+    <a href="../../">← Examples</a>
+    <h1>Follow the target</h1>
+    <p>Tap the field to move the target. The gold square follows it. A seed is a starting number for the random generator. Reset twice with the same seed to get the same spawn positions.</p>
+    <div class="panel">
+      <canvas width="480" height="240" aria-label="Field with a square following a target"></canvas>
+      <form class="controls">
+        <label>Seed <input type="number" min="0" max="4294967295" step="1" value="42" required></label>
+        <button>Reset spawns</button>
+        <button type="button" id="next">Next target</button>
+      </form>
+      <output aria-label="Spawn positions"></output>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
