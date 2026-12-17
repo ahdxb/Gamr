@@ -1,8 +1,10 @@
+/** Two finite coordinates in game units. Vector operations return new values. */
 export interface Vector {
   readonly x: number
   readonly y: number
 }
 
+// Keep validation local so this module can be used independently.
 function finite(value: number, name: string) {
   if (!Number.isFinite(value)) throw new RangeError(`Expected finite ${name}, received ${value}`)
 }
@@ -21,12 +23,14 @@ function point(value: Vector) {
   finite(value.y, 'y')
 }
 
+/** Limit a number to the range from min to max, including both endpoints. */
 export function clamp(value: number, min: number, max: number): number {
   finite(value, 'value')
   bounds(min, max)
   return Math.min(max, Math.max(min, value))
 }
 
+/** Wrap into a repeating range that includes min and excludes max. */
 export function wrap(value: number, min: number, max: number): number {
   finite(value, 'value')
   bounds(min, max)
@@ -46,6 +50,7 @@ export function wrap(value: number, min: number, max: number): number {
   return wrapped >= max ? min : wrapped
 }
 
+/** Move from start to end by a fraction. Throws for amounts outside 0 to 1. */
 export function lerp(start: number, end: number, amount: number): number {
   finite(start, 'start')
   finite(end, 'end')
@@ -54,29 +59,34 @@ export function lerp(start: number, end: number, amount: number): number {
   return amount === 0 ? start : amount === 1 ? end : start * (1 - amount) + end * amount
 }
 
+/** Add matching coordinates, for example to move a position by a displacement. */
 export function add(a: Vector, b: Vector): Vector {
   point(a)
   point(b)
   return { x: a.x + b.x, y: a.y + b.y }
 }
 
+/** Return a minus b, the displacement from b to a. */
 export function subtract(a: Vector, b: Vector): Vector {
   point(a)
   point(b)
   return { x: a.x - b.x, y: a.y - b.y }
 }
 
+/** Multiply both coordinates by the same factor. */
 export function scale(vector: Vector, factor: number): Vector {
   point(vector)
   finite(factor, 'scale factor')
   return { x: vector.x * factor, y: vector.y * factor }
 }
 
+/** Find the straight-line distance from the origin. */
 export function length(vector: Vector): number {
   point(vector)
   return Math.hypot(vector.x, vector.y)
 }
 
+/** Keep the direction and set the length to 1. A zero vector stays zero. */
 export function normalize(vector: Vector): Vector {
   point(vector)
   const largest = Math.max(Math.abs(vector.x), Math.abs(vector.y))
@@ -87,6 +97,7 @@ export function normalize(vector: Vector): Vector {
   return { x: x / size, y: y / size }
 }
 
+/** Find the straight-line distance between two points in game units. */
 export function distance(a: Vector, b: Vector): number {
   const offset = subtract(b, a)
   return Math.hypot(offset.x, offset.y)
@@ -122,13 +133,19 @@ export function moveTowards(position: Vector, target: Vector, maxDistance: numbe
   }
 }
 
+/** All four methods draw from the same repeatable sequence. */
 export interface Random {
+  /** Draw a number including min but excluding max. */
   float(min: number, max: number): number
+  /** Draw an integer between two safe integers, including both endpoints. */
   int(min: number, max: number): number
+  /** Choose an item from a non-empty array. */
   pick<T>(items: readonly T[]): T
+  /** Return true with the given probability, from 0 (never) to 1 (always). */
   chance(probability: number): boolean
 }
 
+/** Use an integer seed from 0 to 4,294,967,295 to replay a sequence. Omit it for a random seed. */
 export function createRandom(seed = Math.floor(Math.random() * 0x100000000)): Random {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
     throw new RangeError(`Expected a 32-bit unsigned integer seed, received ${seed}`)

@@ -296,6 +296,7 @@ describe('maths', () => {
   test('rejects invalid coordinates, ranges and seeds', () => {
     expect(() => clamp(NaN, 0, 1)).toThrow('NaN')
     expect(() => wrap(1, 2, 2)).toThrow('wrap width')
+    expect(() => lerp(0, 1, -.1)).toThrow(RangeError)
     expect(() => lerp(0, 1, 2)).toThrow('received 2')
     expect(() => length({ x: 1, y: Infinity })).toThrow('Infinity')
     expect(() => createRandom(-1)).toThrow('received -1')

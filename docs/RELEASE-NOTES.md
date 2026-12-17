@@ -1,4 +1,13 @@
-# Gamr 1.0.0
+# Gamr 1.0.1
+
+[Play the demos](https://ahdxb.github.io/Gamr/) or [install from the ZIP](../README.md). Games using 1.0.0 need no code changes. The public API and runtime behaviour are unchanged.
+
+- Explore all five utilities with editor help for options, units and defaults.
+- Find timing examples and input and audio cleanup rules in the [API guide](API.md).
+- Check [test coverage](TESTING.md) for browser and device limitations. New tests cover exports, interpolation bounds, input cleanup and audio activation and disposal.
+- Release scripts now read module names from the package and verify the finished ZIP.
+
+## 1.0.0
 
 Try Starfall Salvage or run the coin example in [Getting started](../README.md). Gamr provides five independent utilities for 2D games. Each works on its own and the game controls drawing and updates.
 
@@ -8,6 +17,4 @@ Try Starfall Salvage or run the coin example in [Getting started](../README.md).
 - Use `sweep` to find first contact between rectangles or circles moving along straight paths. Starfall Salvage uses it for falling objects and the moving ship.
 - Activate Audio from a button or tap, play overlapping effects and control music and effects separately.
 
-To migrate an earlier local preview, move gameplay into `clock.advance(frameSeconds, update)` and remove the separate stepper. Replace each input snapshot with `input.update()` and direct queries. Replace calls to the old random function with `random.float(0, 1)` or a method for the range you need.
-
-The ZIP includes browser demos, source, tests and a local npm archive with JavaScript, declarations and notices. Desktop Safari 27.2 passed live gameplay checks. The Chrome recording review passed. Both steering buttons passed long-press checks in Safari on the iPhone 17 Simulator after a text selection fix. Physical iPhone testing is deferred, including multitouch and audio interruption recovery. See [testing](TESTING.md) for browser coverage and [getting started](../README.md) to install the archive.
+The ZIP includes browser demos, source, tests and a local npm archive with JavaScript, TypeScript declarations and notices. See [Getting started](../README.md) for installation and [Testing](TESTING.md) for browser coverage and limitations.

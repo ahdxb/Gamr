@@ -108,6 +108,8 @@ test('focus loss, window blur and cleanup release controls without taking over t
   })
   await page.keyboard.press('KeyA')
   expect(await take(page)).toEqual({ pressed: false, held: false, released: false })
+  await expect(page.evaluate(() => window.controls.bindKey('left', 'KeyA'))).rejects.toThrow(/destroyed/)
+  await expect(page.evaluate(() => window.controls.bindPointer('left', window.root))).rejects.toThrow(/destroyed/)
 })
 
 test('input example detaches and reattaches its controls', async ({ page }) => {

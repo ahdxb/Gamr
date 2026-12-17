@@ -1,19 +1,24 @@
+/** Two finite coordinates in game units. */
 export interface Point {
   readonly x: number
   readonly y: number
 }
 
+/** An axis-aligned box with a top-left origin and positive width and height. */
 export interface Rectangle extends Point {
   readonly width: number
   readonly height: number
 }
 
+/** A circle with its center at (x, y) and a positive radius. */
 export interface Circle extends Point {
   readonly radius: number
 }
 
+/** Either shape can be tested against either kind of target. */
 export type Shape = Rectangle | Circle
 
+// Keep validation local so this module can be used independently.
 function finite(value: number, name: string) {
   if (!Number.isFinite(value)) throw new RangeError(`Expected finite ${name}, received ${value}`)
 }
@@ -95,14 +100,17 @@ export function contacts(a: Shape, b: Shape): boolean {
   return gap(a, b) <= 0
 }
 
+/** First contact along the path. Starting overlap gives a hit at time zero. */
 export interface SweepHit {
   /** Fraction of the supplied movement, from 0 to 1. */
   readonly time: number
+  /** Moving shape’s origin at impact in world coordinates. */
   readonly position: Point
+  /** Unit vector pointing away from the surface that was hit. */
   readonly normal: Point
 }
 
-/** Find the first contact during straight-line movement, using one pair of shapes. */
+/** Return the first hit or null. Supply straight-line displacements over the same step. The target is stationary by default. */
 export function sweep(
   moving: Shape, movement: Point, target: Shape, targetMovement: Point = { x: 0, y: 0 }
 ): SweepHit | null {

@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
+const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
+const modules = Object.keys(pkg.exports).map(key => key.slice(2))
 const staging = await mkdtemp(join(tmpdir(), 'gamr-package-'))
-const modules = ['timing', 'input', 'maths', 'collision', 'audio']
 const documentation = [
   'LICENSE', 'README.md', 'NOTICE.md', 'docs/API.md', 'docs/TESTING.md', 'docs/RELEASE-NOTES.md'
 ]

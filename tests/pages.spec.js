@@ -12,6 +12,7 @@ test('the static site runs under the GitHub Pages project path', async ({ page, 
   for (const demo of ['timing', 'input', 'maths', 'collision', 'audio', 'game']) {
     await page.locator(`a[href="./examples/${demo}/"]`).click()
     await expect(page).toHaveURL(baseURL + 'examples/' + demo + '/')
+    await page.waitForLoadState('load')
     if (demo === 'timing') {
       await page.getByText('Start', { exact: true }).click()
       await expect(page.locator('#countdown')).not.toHaveText('3.0')

@@ -1,26 +1,44 @@
+/** A group of sounds with its own volume control. */
 export type AudioBus = 'music' | 'effects'
+/** The master volume affects both groups. */
 export type AudioChannel = AudioBus | 'master'
 
+/** Choose a volume group and whether the clip repeats. */
 export interface PlayOptions {
+  /** Defaults to effects. Use music for the soundtrack. */
   bus?: AudioBus
+  /** Repeat until stopped. Defaults to false. */
   loop?: boolean
 }
 
+/** One playback of a sound, independent of other plays of the same clip. */
 export interface Voice {
   readonly state: 'playing' | 'paused' | 'stopped'
+  /** Keep the current playback position for resume. */
   pause(): void
+  /** Continue a paused voice while the audio session is active. */
   resume(): void
+  /** End this voice permanently. Call play again to start another. */
   stop(): void
 }
 
+/** Owns the audio context, cached sounds and voices for one game. */
 export interface AudioSession {
+  /** True while the audio context is running and the session is live. */
   readonly active: boolean
+  /** Call and await from a click or tap to start or restore browser audio. */
   activate(): Promise<void>
+  /** Fetch, decode and cache a clip by URL. Throws before activation. */
   load(url: string): Promise<AudioBuffer>
+  /** Start a new voice in an active session. Multiple voices can overlap. */
   play(buffer: AudioBuffer, options?: PlayOptions): Voice
+  /** Set a level from 0 to 1 (default 1). Master multiplies each group level. */
   setVolume(channel: AudioChannel, level: number): void
+  /** Silence or restore output without pausing playback. */
   setMuted(muted: boolean): void
+  /** Stop all playing and paused voices. */
   stopAll(): void
+  /** Stop playback, clear clips and close the session. Repeated calls return the same promise. */
   dispose(): Promise<void>
 }
 

@@ -29,6 +29,22 @@ test('soundboard reports a failed asset load and can retry', async ({ page }) =>
   await expect(page.getByRole('status')).toHaveText('Ready.')
 })
 
+test('loading requires activation and disposal prevents reuse', async ({ page }) => {
+  await page.goto('/tests/fixtures/imports.html')
+  await page.evaluate(async () => {
+    const { createAudio } = await import('/dist/audio.js')
+    window.sessionAudio = createAudio()
+  })
+  const load = () => page.evaluate(() => {
+    window.sessionAudio.load('/examples/audio/sounds/catch.wav')
+  })
+  await expect(load()).rejects.toThrow(/activate/)
+  await page.evaluate(() => window.sessionAudio.dispose())
+  await expect(load()).rejects.toThrow(/disposed/)
+  await expect(page.evaluate(() => window.sessionAudio.activate())).rejects.toThrow(/disposed/)
+  await page.evaluate(() => window.sessionAudio.stopAll())
+})
+
 test('real Web Audio graph mixes voices, pauses, loops and releases its resources', async ({ page }) => {
   await page.goto('/tests/fixtures/imports.html')
   await page.evaluate(async () => {

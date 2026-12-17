@@ -2,12 +2,14 @@
 
 Gamr is a set of five independent utilities for 2D browser games. Each has its own import path and zero runtime dependencies.
 
+[Play Starfall Salvage and the examples](https://ahdxb.github.io/Gamr/) · [Download Gamr 1.0.1](https://github.com/ahdxb/Gamr/releases/tag/v1.0.1)
+
 ## Install from the release ZIP
 
-Unzip `gamr-1.0.0.zip`. In your own project, install the package from the extracted `release` folder. Replace the path below with your own.
+Under **Assets** on the release page, choose `gamr-1.0.1.zip` and unzip it. In your own project, install the package from the extracted `release` folder. Replace the path below with your own.
 
 ```sh
-npm install /path/to/gamr-1.0.0/release/gamr-1.0.0.tgz
+npm install /path/to/gamr-1.0.1/release/gamr-1.0.1.tgz
 ```
 
 Save this as `coin.mjs` and run `node coin.mjs`. It prints `true`.
@@ -60,10 +62,13 @@ Expect **Score 1 · 1 coin left**. The script removes a coin when it overlaps th
 ## Build and test from source
 
 - `npm run build` writes JavaScript and TypeScript declarations into `dist/`. Rebuild after editing `src/`.
-- `npm test` runs the Node tests. `npm run check` also runs the browser suite and requires installed Google Chrome.
-- `npm run release:local` verifies a clean install and a collision-only bundle before writing `release/gamr-1.0.0.tgz`.
+- `npm test` checks that all five modules import in Node and tests the behaviour of Timing, Maths and Collision.
+- `npm run test:chrome` tests the examples, game, Input and Audio in Google Chrome. Install Chrome first.
+- `npm run check` runs both the Node and Chrome suites.
+- `npm run test:pages` separately builds and tests the static site locally with Python 3 and Chrome.
+- `npm run release:local` verifies a clean install and a collision-only bundle before writing `release/gamr-1.0.1.tgz`.
 - `npm run build:pages` uses Python 3 to build the static site in `release/preview/Gamr/`. Serve `release/preview/` to test the site at `/Gamr/`.
-- `npm run release:zip` requires Python 3. It repeats the package checks and bundles the verified archive, source, examples and docs in `release/gamr-1.0.0.zip`.
+- `npm run release:zip` requires Python 3. It repeats the package checks and bundles the verified archive, source, examples and docs in `release/gamr-1.0.1.zip`.
 
 [API reference](docs/API.md) · [Test record](docs/TESTING.md) · [Release notes](docs/RELEASE-NOTES.md) · [Notices](NOTICE.md)
 

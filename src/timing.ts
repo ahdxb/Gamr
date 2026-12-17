@@ -1,22 +1,38 @@
+/** Control the update rate and how the clock catches up after a slow frame. */
 export interface ClockOptions {
+  /** Game updates per second. Defaults to 60. */
   frequency?: number
+  /** Maximum updates per advance call. Defaults to 5. Extra time stays queued. */
   maxSteps?: number
-  /** Maximum queued time in seconds, or false to disable. */
+  /** Suspend above this many unapproved seconds. Defaults to 10. Set false to disable. */
   suspendAfter?: number | false
+  /** Called with the total queued seconds when the clock suspends. */
   onSuspend?: (backlog: number) => void
 }
 
+/** A fixed-step clock driven by the game. All times are in seconds. */
 export interface Clock {
+  /** Duration of one update, equal to 1 / frequency. */
   readonly step: number
+  /** Game time reached in whole steps, starting at zero. */
   readonly elapsed: number
+  /** One step during an update. Zero when paused or after a frame with no updates. */
   readonly delta: number
+  /** Seconds still to process, including any fraction of a step. */
   readonly backlog: number
+  /** True during either a manual pause or automatic suspension. */
   readonly paused: boolean
+  /** True while the clock waits for approval to process a large backlog. */
   readonly suspended: boolean
+  /** Add seconds and return the number of updates run. Pass 0 to process one batch of queued time. */
   advance(seconds: number, update: (step: number) => void): number
+  /** Freeze between steps. While paused, the clock ignores new time. */
   pause(): void
+  /** Continue the clock. After suspension this approves the retained backlog. */
   resume(): void
+  /** Run once after a positive delay in game seconds. Returns a function to cancel. */
   after(seconds: number, callback: () => void): () => void
+  /** Repeat at a positive interval in game seconds. Returns a function to cancel. */
   every(seconds: number, callback: () => void): () => void
 }
 
@@ -26,6 +42,7 @@ function secondsAtLeastZero(value: number) {
   }
 }
 
+/** Create a clock that runs due timers before each game update. */
 export function createClock(options: ClockOptions = {}): Clock {
   const { frequency = 60, maxSteps = 5, suspendAfter = 10, onSuspend } = options
   if (!Number.isFinite(frequency) || frequency <= 0 || !Number.isFinite(1 / frequency)) {

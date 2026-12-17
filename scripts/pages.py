@@ -5,7 +5,13 @@ from shutil import copyfile, rmtree
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'release/preview/Gamr'
-modules = ('audio', 'collision', 'input', 'maths', 'timing')
+package = json.loads((root / 'package.json').read_text())
+modules = []
+for key, target in package['exports'].items():
+    module = key[2:]
+    if not key.startswith('./') or not module.isalpha() or target != f'./dist/{module}.js':
+        raise ValueError(f'Expected a module export like "./input": "./dist/input.js", received {key}: {target}')
+    modules.append(module)
 demos = ['index.html', 'examples/examples.css', 'examples/game/game.css']
 for demo in (*modules, 'game'):
     script = 'game.js' if demo == 'game' else 'main.js'

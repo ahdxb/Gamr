@@ -4,13 +4,21 @@ interface ActionState {
   readonly released: boolean
 }
 
+/** Combine keyboard and pointer controls by action name. */
 export interface Input {
+  /** Bind a physical key code such as KeyA. Returns a function to unbind it. */
   bindKey(action: string, code: string): () => void
+  /** Bind a mouse, pen or touch control. Returns a function to unbind it. */
   bindPointer(action: string, element: HTMLElement): () => void
+  /** Call once per game update. Action reads stay stable until the next call. */
   update(): void
+  /** True if the action started since the previous update, even for a quick tap. */
   pressed(action: string): boolean
+  /** True if any bound control was down at the latest update. */
   held(action: string): boolean
+  /** True if the last held control was released since the previous update. */
   released(action: string): boolean
+  /** Detach and clear controls. Further bindings throw. Updates remain safe and action reads return false. */
   destroy(): void
 }
 
