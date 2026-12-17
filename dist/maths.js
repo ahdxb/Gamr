@@ -1,3 +1,4 @@
+// Keep validation local so this module can be used independently.
 function finite(value, name) {
     if (!Number.isFinite(value))
         throw new RangeError(`Expected finite ${name}, received ${value}`);
@@ -15,11 +16,13 @@ function point(value) {
     finite(value.x, 'x');
     finite(value.y, 'y');
 }
+/** Limit a number to the range from min to max, including both endpoints. */
 export function clamp(value, min, max) {
     finite(value, 'value');
     bounds(min, max);
     return Math.min(max, Math.max(min, value));
 }
+/** Wrap into a repeating range that includes min and excludes max. */
 export function wrap(value, min, max) {
     finite(value, 'value');
     bounds(min, max);
@@ -40,6 +43,7 @@ export function wrap(value, min, max) {
     const wrapped = min + offset;
     return wrapped >= max ? min : wrapped;
 }
+/** Move from start to end by a fraction. Throws for amounts outside 0 to 1. */
 export function lerp(start, end, amount) {
     finite(start, 'start');
     finite(end, 'end');
@@ -48,25 +52,30 @@ export function lerp(start, end, amount) {
         throw new RangeError(`Expected an amount from 0 to 1, received ${amount}`);
     return amount === 0 ? start : amount === 1 ? end : start * (1 - amount) + end * amount;
 }
+/** Add matching coordinates, for example to move a position by a displacement. */
 export function add(a, b) {
     point(a);
     point(b);
     return { x: a.x + b.x, y: a.y + b.y };
 }
+/** Return a minus b, the displacement from b to a. */
 export function subtract(a, b) {
     point(a);
     point(b);
     return { x: a.x - b.x, y: a.y - b.y };
 }
+/** Multiply both coordinates by the same factor. */
 export function scale(vector, factor) {
     point(vector);
     finite(factor, 'scale factor');
     return { x: vector.x * factor, y: vector.y * factor };
 }
+/** Find the straight-line distance from the origin. */
 export function length(vector) {
     point(vector);
     return Math.hypot(vector.x, vector.y);
 }
+/** Keep the direction and set the length to 1. A zero vector stays zero. */
 export function normalize(vector) {
     point(vector);
     const largest = Math.max(Math.abs(vector.x), Math.abs(vector.y));
@@ -77,6 +86,7 @@ export function normalize(vector) {
     const size = Math.hypot(x, y);
     return { x: x / size, y: y / size };
 }
+/** Find the straight-line distance between two points in game units. */
 export function distance(a, b) {
     const offset = subtract(b, a);
     return Math.hypot(offset.x, offset.y);
@@ -110,6 +120,7 @@ export function moveTowards(position, target, maxDistance) {
         y: position.y + (y / size) * maxDistance
     };
 }
+/** Use an integer seed from 0 to 4,294,967,295 to replay a sequence. Omit it for a random seed. */
 export function createRandom(seed = Math.floor(Math.random() * 0x100000000)) {
     if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
         throw new RangeError(`Expected a 32-bit unsigned integer seed, received ${seed}`);

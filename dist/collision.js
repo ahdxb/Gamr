@@ -1,3 +1,4 @@
+// Keep validation local so this module can be used independently.
 function finite(value, name) {
     if (!Number.isFinite(value))
         throw new RangeError(`Expected finite ${name}, received ${value}`);
@@ -74,7 +75,7 @@ export function overlaps(a, b) {
 export function contacts(a, b) {
     return gap(a, b) <= 0;
 }
-/** Find the first contact during straight-line movement, using one pair of shapes. */
+/** Return the first hit or null. Supply straight-line displacements over the same step. The target is stationary by default. */
 export function sweep(moving, movement, target, targetMovement = { x: 0, y: 0 }) {
     shape(moving);
     shape(target);

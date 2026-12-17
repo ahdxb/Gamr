@@ -3,6 +3,7 @@ function secondsAtLeastZero(value) {
         throw new RangeError(`Expected finite, non-negative seconds, received ${value}`);
     }
 }
+/** Create a clock that runs due timers before each game update. */
 export function createClock(options = {}) {
     const { frequency = 60, maxSteps = 5, suspendAfter = 10, onSuspend } = options;
     if (!Number.isFinite(frequency) || frequency <= 0 || !Number.isFinite(1 / frequency)) {
