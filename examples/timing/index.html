@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timing · Gamr</title>
+  <link rel="stylesheet" href="../examples.css">
+</head>
+<body>
+  <main>
+    <a href="../../">← Examples</a>
+    <h1>Launch countdown</h1>
+    <p>Start a three-second countdown. Once it reaches zero, a ship spawns immediately and then once per second.</p>
+    <div class="panel">
+      <p>Countdown <output id="countdown">3.0</output> s</p>
+      <p>Ships launched <output id="ships">0</output></p>
+      <canvas width="480" height="48" aria-label="Launched ships in flight"></canvas>
+      <p><output id="status"></output></p>
+      <div class="controls">
+        <button id="toggle">Start</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

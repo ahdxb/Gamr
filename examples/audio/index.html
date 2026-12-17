@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio · Gamr</title>
+  <link rel="stylesheet" href="../examples.css">
+</head>
+<body>
+  <main>
+    <a href="../../">← Examples</a>
+    <h1>Soundboard</h1>
+    <p>Start audio with a click or tap. Try pressing Catch twice quickly for overlapping effects, or play the loop and adjust the music and effects separately.</p>
+    <div class="panel">
+      <div class="controls">
+        <button id="start">Start audio</button>
+        <button id="close" disabled>Close audio</button>
+        <output id="status" role="status">Audio is off.</output>
+      </div>
+      <fieldset id="sounds" disabled>
+        <legend>Playback</legend>
+        <div class="controls">
+          <button id="catch">Catch</button><button id="hit">Hit</button>
+          <button id="loop">Play music</button><button id="stop">Stop all</button>
+        </div>
+        <label>Master <input data-volume="master" type="range" min="0" max="1" step=".01" value="1"></label>
+        <label>Music <input data-volume="music" type="range" min="0" max="1" step=".01" value=".6"></label>
+        <label>Effects <input data-volume="effects" type="range" min="0" max="1" step=".01" value=".8"></label>
+        <label><input id="mute" type="checkbox"> Mute</label>
+      </fieldset>
+    </div>
+    <p>Original Gamr example tones generated from sine waves.</p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

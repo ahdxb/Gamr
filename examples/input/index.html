@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input · Gamr</title>
+  <link rel="stylesheet" href="../examples.css">
+</head>
+<body>
+  <main>
+    <a href="../../">← Examples</a>
+    <h1>Move and jump</h1>
+    <p>Focus the play area to use <kbd>←</kbd>, <kbd>→</kbd> and <kbd>Space</kbd>. Or hold a direction button while tapping Jump.</p>
+    <section id="play" class="panel" tabindex="0" aria-label="Play area">
+      <canvas width="480" height="180" aria-label="A block you can move and jump"></canvas>
+      <div class="controls">
+        <button data-pad="left" aria-label="Move left">←</button>
+        <button data-pad="right" aria-label="Move right">→</button>
+        <button data-pad="jump">Jump</button>
+        <button id="attach">Detach controls</button>
+      </div>
+    </section>
+    <p><label>Try typing here<input placeholder="Unrelated page input"></label></p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

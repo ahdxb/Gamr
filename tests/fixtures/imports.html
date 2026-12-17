@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamr · Module check</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #101520; color: #edf4ff; font: 16px/1.55 system-ui, sans-serif }
+    main { max-width: 34rem; margin: 9vh auto; padding: 0 1.4rem }
+    header, button { display: flex; align-items: center; justify-content: space-between }
+    header { color: #78e9bc; font: bold 1.4rem monospace }
+    small { color: #a6b4cc; font: .8rem monospace }
+    h1 { margin: 2rem 0 .25rem; font-size: 2rem; letter-spacing: -.04em }
+    p { margin: 0 0 1.5rem; color: #bdc9dd }
+    button { width: 100%; background: #1a2334; color: inherit; border: 1px solid #33425a;
+      border-radius: .6rem; padding: .95rem 1rem; margin-bottom: .6rem;
+      font: 600 1rem system-ui; cursor: pointer }
+    button:hover, button:focus-visible { border-color: #78e9bc }
+    output { color: #78e9bc; font: .9rem monospace }
+  </style>
+</head>
+<body>
+  <main>
+    <header>Gamr <small>LOCAL</small></header>
+    <h1>Module check</h1>
+    <p>Choose a module to load it on its own. Check that each utility loads independently.</p>
+    <section aria-label="Modules"></section>
+  </main>
+  <script type="module">
+    for (const name of ['Timing', 'Input', 'Maths', 'Collision', 'Audio']) {
+      const button = document.createElement('button')
+      const status = document.createElement('output')
+      status.textContent = 'Load →'
+      button.append(name, status)
+      button.onclick = async () => {
+        try {
+          await import(/* @vite-ignore */ `/dist/${name.toLowerCase()}.js`)
+          status.textContent = 'Loaded ✓'
+        } catch (error) {
+          status.textContent = 'Load failed'
+          console.error(error)
+        }
+      }
+      document.querySelector('section').append(button)
+    }
+  </script>
+</body>
+</html>

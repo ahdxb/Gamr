@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+*.tgz
+*.log
+.DS_Store
+.env*
+.npmrc
+release/
+__pycache__/

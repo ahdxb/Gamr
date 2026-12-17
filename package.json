@@ -1,0 +1,39 @@
+{
+  "name": "gamr",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "NOTICE.md",
+    "docs/API.md",
+    "docs/TESTING.md",
+    "docs/RELEASE-NOTES.md"
+  ],
+  "exports": {
+    "./timing": "./dist/timing.js",
+    "./input": "./dist/input.js",
+    "./maths": "./dist/maths.js",
+    "./collision": "./dist/collision.js",
+    "./audio": "./dist/audio.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build && vite --host 127.0.0.1",
+    "test": "npm run build && vitest run tests/unit",
+    "test:chrome": "npm run build && playwright test",
+    "check": "npm test && npm run test:chrome",
+    "build:pages": "npm run build && python3 scripts/pages.py",
+    "test:pages": "npm run build:pages && playwright test -c tests/pages.config.js",
+    "release:zip": "npm run release:local && python3 scripts/release-zip.py",
+    "release:local": "npm run build && node scripts/release-local.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

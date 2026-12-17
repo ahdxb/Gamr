@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <title>Starfall Salvage · Gamr</title>
+  <link rel="stylesheet" href="../examples.css">
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="../../">← Gamr examples</a>
+    <header class="game-title">
+      <h1>Starfall <em>Salvage</em></h1>
+      <p>Catch gold stars. Dodge red debris.</p>
+    </header>
+    <div id="boards"></div>
+  </main>
+  <template id="game-template">
+    <section class="cabinet" aria-label="Starfall Salvage game">
+      <div class="hud">
+        <div><span>Score</span><output data-score aria-live="off">0</output></div>
+        <div><span>Best</span><output data-best aria-live="off">0</output></div>
+        <div><span>Hull</span><output data-hull aria-live="off">3</output></div>
+        <button data-mute aria-pressed="false">Mute</button>
+      </div>
+      <div class="field" tabindex="0" aria-label="Playfield. Move with left and right arrows or A and D. Press Escape to pause.">
+        <canvas width="320" height="256" aria-label="Starfall Salvage playfield"></canvas>
+        <div class="overlay">
+          <div class="card">
+            <h2 data-heading>Ready to launch?</h2>
+            <p data-summary>Three hits end the run.</p>
+            <button class="primary" data-start>Play</button>
+          </div>
+        </div>
+      </div>
+      <div class="game-controls">
+        <button data-pad="left" aria-label="Move left">←</button>
+        <button data-pad="right" aria-label="Move right">→</button>
+        <button data-pause disabled>Pause</button>
+        <button data-restart disabled>Restart</button>
+      </div>
+      <p class="instructions"><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move · <kbd>Esc</kbd> to pause</p>
+      <p data-audio role="status" hidden></p>
+    </section>
+  </template>
+  <script type="module">
+    import { mountGame } from './game.js'
+    mountGame(document.querySelector('#boards'), document.querySelector('#game-template'))
+  </script>
+</body>
+</html>
